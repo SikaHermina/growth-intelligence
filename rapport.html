@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growth Intelligence n°1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work : rapport de veille pédagogique, sobre, traçable
+   IDEA une fiche de veille d'analyste, imprimée sur papier crème, avec tampons de niveau de preuve
+   PICTURE le schéma avant/après du rapport IA de Search Console et le simulateur d'impact CTR
+   COLOUR crème #FAF7ED, marine #1F3864, turquoise #438FA5, vert/orange/violet en signalétique
+   TYPE Manrope 800 titres + Manrope texte
+   LAYOUT colonne de lecture 860px, tableaux pleine largeur avec défilement, empilement sous 600px */
+:root{color-scheme:light;--bg:#FAF7ED;--ink:#17202E;--navy:#1F3864;--teal:#438FA5;--green:#2E8B57;--orange:#E69A45;--violet:#7656B5;--card:#FFFFFF;--line:#DCD6C4;--muted:#4A5466}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+a{color:var(--navy);text-underline-offset:2px}
+.top{background:var(--navy);color:#fff;padding:28px max(5vw,16px) 26px}
+.top .in{max-width:1080px;margin:0 auto}
+.brand{font-weight:800;font-size:15px;letter-spacing:.04em}
+.brand span{font-weight:600;opacity:.85;margin-left:8px}
+.top h1{font-size:clamp(28px,4.4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:14px 0 8px;text-wrap:balance}
+.top p{margin:0;max-width:760px;color:#E3E9F4}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:#CFE0EA}
+.nav{position:static;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;padding:10px max(5vw,16px)}
+.nav a{display:inline-block;margin-right:16px;font-size:14px;font-weight:600;text-decoration:none;padding:6px 0}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+main{max-width:1080px;margin:0 auto;padding:8px max(5vw,16px) 40px}
+section{padding:26px 0 8px;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(23px,3vw,30px);line-height:1.15;letter-spacing:-.01em;color:var(--navy);margin:0 0 12px}
+h3{font-size:19px;margin:22px 0 8px;color:var(--ink)}
+p,li{max-width:76ch}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}}
+.k{font-size:13px;font-weight:700;color:var(--teal)}
+.big{font-size:clamp(30px,5vw,44px);font-weight:800;color:var(--navy);line-height:1.05}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+th{background:#EEF3F7;color:var(--navy);font-size:13.5px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid;white-space:nowrap}
+.t-v{color:#1E6B42;border-color:#2E8B57;background:#E9F5EE}
+.t-f{color:#1F3864;border-color:#438FA5;background:#E8F2F6}
+.t-s{color:#5B3E99;border-color:#7656B5;background:#F1ECFA}
+.t-x{color:#8A5410;border-color:#E69A45;background:#FDF2E4}
+.t-n{color:#4A5466;border-color:#A7AEB9;background:#F2F3F5}
+.ev{font-weight:700}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
+.flow .arrow{align-self:center;font-size:26px;color:var(--teal);font-weight:800}
+@media(max-width:700px){.flow{grid-template-columns:minmax(0,1fr)}.flow .arrow{transform:rotate(90deg);justify-self:center}}
+.flow ul{margin:6px 0 0;padding-left:18px}
+.sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.sim{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}
+input[type=number]{width:100%;font:16px Manrope,sans-serif;padding:9px 10px;border:1px solid #9AA6B2;border-radius:8px;background:#fff;color:var(--ink)}
+input:focus,button:focus,summary:focus{outline:3px solid var(--teal);outline-offset:2px}
+.res{background:var(--navy);color:#fff;border-radius:10px;padding:16px 18px}
+.res .big{color:#fff}
+.res p{color:#DCE6F2;margin:6px 0}
+button{font:600 15px Manrope,sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+button:hover{background:#EEF3F7}
+.q{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .opts{display:grid;gap:8px;margin-top:8px}
+.q .opts button{text-align:left;font-weight:500}
+.q .opts button.ok{border-color:var(--green);background:#E9F5EE}
+.q .opts button.ko{border-color:#B5541B;background:#FCEDE3}
+.fb{font-size:15px;margin-top:8px;min-height:1em}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:700;color:var(--navy);min-height:32px}
+.note{font-size:14px;color:var(--muted)}
+.score{font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{background:var(--navy);color:#E3E9F4;padding:24px max(5vw,16px);font-size:14px}
+footer .in{max-width:1080px;margin:0 auto}
+footer strong{color:#fff}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 6px;text-align:right}.stack td::before{content:attr(data-l);font-weight:700;color:var(--navy);text-align:left;flex:0 0 42%}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<div class="brand">GROWTH INTELLIGENCE<span>PUBLIC EDITION · Rapport approfondi</span></div>
+<h1>Recherche IA : Google commence enfin à compter les clics</h1>
+<p>Édition approfondissement du samedi. Search Console isole désormais les clics et le CTR issus d'AI Overviews et d'AI Mode. Un vrai progrès de mesure, à lire avec ses règles de comptage avant d'en faire un KPI.</p>
+<div class="meta"><span>Samedi 5 décembre 2026</span><span>Édition n°1</span><span>Édition approfondissement · samedi</span><span>Exécution manuelle à 18 h 52 (Paris)</span></div>
+</div></header>
+<nav class="nav" aria-label="Sections">
+<a href="#s1">1. Briefing</a><a href="#s2">2. Radar</a><a href="#s3">3. Analyse</a><a href="#s4">4. Chiffre</a><a href="#s5">5. Cas</a><a href="#s6">6. Pratique</a><a href="#s7">7. Compétence</a><a href="#s8">8. Quiz</a><a href="#s9">9. À surveiller</a><a href="#corrige">Corrigé</a><a href="#couv">Couverture</a><a href="#sources">Sources</a>
+</nav>
+<main>
+
+<section id="s1">
+<h2>1. Le briefing du matin</h2>
+<div class="box">
+<p><strong>Période analysée.</strong> Fenêtre 24 h : du vendredi 4 décembre 18 h 52 au samedi 5 décembre 18 h 52 (Paris). Fenêtre 7 jours : du 28 novembre au 5 décembre 2026. Tout ce qui est antérieur est étiqueté « Approfondissement — hors fenêtre d'actualité ».</p>
+<p><strong>Édition.</strong> N°1 : aucun historique n'existe, il n'y a donc ni comparaison ni révision de notions précédentes.</p>
+<p><strong>Principales sources consultées.</strong> Communiqué Adobe, blog Microsoft Clarity, Ahrefs (FR), iPullRank, TechRepublic, Search Engine Roundtable, PPC News Feed, Blog du Modérateur, PocketGamer.biz, communiqué Klaviyo (Business Wire), Agile Brand Guide, Delsol Avocats. 18 pages consultées au total, liste complète en fin de rapport.</p>
+<p><strong>Limites de couverture.</strong> Le billet officiel Google Search Central du 1er décembre a été identifié mais son contenu n'a pas pu être lu (accès bloqué depuis l'environnement d'exécution) : les détails du rapport IA reposent sur trois sources secondaires concordantes. Deux articles Search Engine Land étaient inaccessibles. L'outil de recherche web est centré sur les États-Unis, ce qui sous-représente les sources françaises. L'exécution a eu lieu à 18 h 52 et non à 7 h : aucune planification n'est configurée.</p>
+</div>
+<h3>Les trois informations à retenir</h3>
+<div class="three">
+<div class="box"><div class="k">SEO et Data · 1er déc.</div><p><strong>Search Console affiche les clics et le CTR des AI Overviews et d'AI Mode.</strong> Pour la première fois, on peut séparer la performance « recherche classique » de la performance « réponses IA » dans un outil gratuit.</p></div>
+<div class="box"><div class="k">Paid Media · doc. citée le 5 déc.</div><p><strong>Les mots-clés exacts et expressions peuvent diffuser des annonces dans AI Overviews et AI Mode.</strong> Plus besoin de requête large, de PMax ou d'AI Max pour y accéder, selon la documentation citée.</p></div>
+<div class="box"><div class="k">Marché · 1er déc.</div><p><strong>Cyber Monday (US) : le trafic issu d'assistants IA a converti 72 % mieux que le reste.</strong> Il progresse de 91 % sur un an selon Adobe, sur un périmètre américain.</p></div>
+</div>
+<p><strong>Impact potentiel.</strong> La recherche se divise en deux surfaces mesurables séparément. Les équipes qui suivent encore un seul chiffre « trafic organique » risquent de mal diagnostiquer une baisse ou une hausse.</p>
+<p><strong>Action prioritaire.</strong> Construire une base de comparaison « recherche classique = total web moins IA » dans Search Console, puis la suivre chaque mois (exercice en section 6).</p>
+</section>
+
+<section id="s2">
+<h2>2. Radar des actualités</h2>
+<p class="note">Classement par score de priorité. Les cinq sous-scores : impact /30, fiabilité /25, pertinence /20, applicabilité /15, nouveauté /10. Le détail de toutes les notations figure sous le tableau.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Date</th><th>Thème</th><th>Information</th><th>Résumé</th><th>Source</th><th>Preuve</th><th>Score</th><th>Impact</th></tr></thead>
+<tbody>
+<tr><td>1er déc.</td><td>SEO · Data</td><td>Clics et CTR IA dans Search Console</td><td>Clics et CTR moyen ajoutés au rapport IA (AI Overviews, AI Mode, Discover). Groupes de requêtes et part d'impressions en déploiement progressif.</td><td><a href="https://ipullrank.com/search-console-ai-clicks">iPullRank</a>, <a href="https://www.techrepublic.com/article/news-google-ai-overviews-ai-mode-click-data/">TechRepublic</a></td><td class="ev">Élevé (existence)</td><td class="n">86</td><td>Mesure du SEO</td></tr>
+<tr><td>5 déc.</td><td>Paid Media</td><td>Exact et expression éligibles aux annonces IA</td><td>La doc Google « Ads Eligible for AI Overviews and AI Mode » confirmerait l'éligibilité pour les requêtes à intention commerciale directe. Repéré en test dès septembre.</td><td><a href="https://ppcnewsfeed.com/ppc-news/2026-12/google-ads-expands-exact-phrase-match-eligibility-ai/">PPC News Feed</a></td><td class="ev">Modéré</td><td class="n">74</td><td>Ciblage Search</td></tr>
+<tr><td>1er déc.</td><td>Marché</td><td>Cyber Monday US : trafic IA +91 %</td><td>15,6 Md$ dépensés (+9,5 %). Le trafic IA convertit 72 % mieux et rapporte 103 % de plus par visite que le trafic non IA.</td><td><a href="https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record">Adobe</a></td><td class="ev">Élevé (US)</td><td class="n">73</td><td>Mix d'acquisition</td></tr>
+<tr><td>2 déc.</td><td>Social</td><td>Instagram : label IA obligatoire</td><td>Les images et vidéos IA photoréalistes doivent être labellisées. Non labellisées, elles ne sont plus recommandées par l'algorithme.</td><td><a href="https://www.blogdumoderateur.com/instagram-durcit-regles-utilisation-ia/">BDM</a></td><td class="ev">Élevé</td><td class="n">68</td><td>Portée des contenus</td></tr>
+<tr><td>2 déc.</td><td>IA · GEO</td><td>Clarity MCP : visibilité IA</td><td>Le serveur MCP de Microsoft Clarity donne accès aux citations IA, à l'activité des robots IA et à des « Topic Insights » simulés.</td><td><a href="https://clarity.microsoft.com/blog/ai-visibility-clarity-mcp-server/">Microsoft Clarity</a></td><td class="ev">Élevé (existence)</td><td class="n">66</td><td>Outillage GEO</td></tr>
+</tbody></table></div>
+
+<h3>Notation détaillée de tous les sujets examinés</h3>
+<div class="scroll"><table>
+<thead><tr><th>Sujet</th><th>Statut</th><th>Impact /30</th><th>Fiab. /25</th><th>Pert. /20</th><th>Appl. /15</th><th>Nouv. /10</th><th>Total</th><th>Justification</th></tr></thead>
+<tbody>
+<tr><td>Search Console : clics IA</td><td><span class="tag t-v">✓ Actualité</span></td><td class="n">24</td><td class="n">21</td><td class="n">18</td><td class="n">14</td><td class="n">9</td><td class="n"><strong>86</strong></td><td>Outil gratuit utilisé par tous. Fiabilité réduite à 21 : source primaire non lue, trois sources secondaires concordantes.</td></tr>
+<tr><td>Google Ads : exact et expression en IA</td><td><span class="tag t-v">✓ Actualité</span></td><td class="n">22</td><td class="n">16</td><td class="n">17</td><td class="n">13</td><td class="n">6</td><td class="n"><strong>74</strong></td><td>Source unique de presse spécialisée, page d'aide non consultée. Nouveauté partielle (observé dès septembre).</td></tr>
+<tr><td>Adobe : Cyber Monday et trafic IA</td><td><span class="tag t-v">✓ Actualité</span></td><td class="n">20</td><td class="n">20</td><td class="n">16</td><td class="n">9</td><td class="n">8</td><td class="n"><strong>73</strong></td><td>Source primaire, très gros volume (1 000 Md de visites). Limites : US uniquement, Adobe vend la solution de mesure, définition du « trafic IA » non détaillée.</td></tr>
+<tr><td>Instagram : label IA</td><td><span class="tag t-v">✓ Actualité</span></td><td class="n">16</td><td class="n">18</td><td class="n">14</td><td class="n">11</td><td class="n">9</td><td class="n"><strong>68</strong></td><td>Règle de plateforme effective le 2 déc. Annonce Instagram lue via BDM, pas directement.</td></tr>
+<tr><td>Clarity MCP : visibilité IA</td><td><span class="tag t-v">✓ Actualité</span></td><td class="n">13</td><td class="n">20</td><td class="n">13</td><td class="n">12</td><td class="n">8</td><td class="n"><strong>66</strong></td><td>Source primaire. Prix non indiqué, « Topic Insights » fondé sur des simulations.</td></tr>
+<tr><td>Meta : optimisation de la valeur sur 28 jours (apps)</td><td><span class="tag t-v">✓ Actualité</span></td><td class="n">17</td><td class="n">15</td><td class="n">12</td><td class="n">8</td><td class="n">8</td><td class="n"><strong>60</strong></td><td>Concerne les annonceurs d'apps. Résultats (ROAS +5 % environ sur Android) rapportés par Meta.</td></tr>
+<tr><td>Klaviyo : agent Composer pendant le BFCM</td><td><span class="tag t-v">✓ Actualité</span></td><td class="n">15</td><td class="n">11</td><td class="n">13</td><td class="n">9</td><td class="n">8</td><td class="n"><strong>56</strong></td><td>Chiffres déclaratifs et attribués (fenêtre post-message), conflit d'intérêts évident.</td></tr>
+<tr><td>Microsoft Ads : Copilot diagnostique le tracking</td><td><span class="tag t-v">✓ Actualité</span></td><td class="n">12</td><td class="n">15</td><td class="n">11</td><td class="n">11</td><td class="n">7</td><td class="n"><strong>56</strong></td><td>Utile, périmètre limité à Microsoft Ads. Marchés de disponibilité non précisés.</td></tr>
+<tr><td>Zeta Global rachète Tealium</td><td><span class="tag t-v">✓ Actualité</span></td><td class="n">12</td><td class="n">16</td><td class="n">12</td><td class="n">5</td><td class="n">8</td><td class="n"><strong>53</strong></td><td>Consolidation données first-party et consentement. Communiqué primaire non consulté.</td></tr>
+<tr><td>AI Mode : part de recherche et +478 % (Nectiv / Similarweb)</td><td><span class="tag t-s">◇ Signal faible</span></td><td class="n">15</td><td class="n">8</td><td class="n">14</td><td class="n">5</td><td class="n">6</td><td class="n"><strong>48</strong></td><td>Panel, taille et géographie non publiés. Date de publication imprécise. Contenu promotionnel.</td></tr>
+<tr><td>Annonces AI Mode avec cartes de citation</td><td><span class="tag t-s">◇ Signal faible</span></td><td class="n">14</td><td class="n">6</td><td class="n">12</td><td class="n">4</td><td class="n">9</td><td class="n"><strong>45</strong></td><td>Une seule observation (mobile, requête unique), test non confirmé par Google.</td></tr>
+<tr><td>Ahrefs : −24,4 % de CTR en France</td><td><span class="tag t-f">■ Fond</span></td><td class="n">22</td><td class="n">17</td><td class="n">18</td><td class="n">12</td><td class="n">2</td><td class="n"><strong>71</strong></td><td>Publié le 26 nov. : hors fenêtre, non compté parmi les actualités. Méthode avec groupe témoin, éditeur d'outil SEO.</td></tr>
+<tr><td>CNIL : sanction Fnac (cookies, recommandations)</td><td><span class="tag t-f">■ Fond</span></td><td class="n">18</td><td class="n">21</td><td class="n">15</td><td class="n">11</td><td class="n">1</td><td class="n"><strong>66</strong></td><td>Délibération du 22 oct. : hors fenêtre. Lue via un cabinet d'avocats, pas sur Légifrance.</td></tr>
+</tbody></table></div>
+<p class="note">Le score est une appréciation analytique fondée sur la grille, pas une mesure de la performance future. Le sujet principal est aussi le mieux classé : aucun arbitrage pédagogique n'a été nécessaire.</p>
+</section>
+
+<section id="s3">
+<h2>3. Analyse approfondie : le rapport IA de Search Console</h2>
+<h3>3.1 Contexte et faits vérifiés</h3>
+<p>Le 1er décembre 2026, Google a annoncé quatre évolutions de Search Console (sources : <a href="https://www.techrepublic.com/article/news-google-ai-overviews-ai-mode-click-data/">TechRepublic, 3 déc.</a> ; <a href="https://ipullrank.com/search-console-ai-clicks">iPullRank, 2 déc.</a> ; <a href="https://studiohawk.com.au/blog/google-search-console-ai-click-data">StudioHawk</a>). Le billet officiel est <a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights">« Deeper insights into your Search generative AI and property group performance in Search Console »</a>, dont le titre a été vérifié mais pas le contenu.</p>
+<ul>
+<li><strong>Clics et CTR moyen</strong> pour AI Overviews, AI Mode et Discover. Disponibles depuis le 1er décembre.</li>
+<li><strong>Groupes de requêtes IA et part d'impressions</strong> : regroupements de requêtes proches, avec la part des réponses IA qui contiennent au moins un lien vers votre propriété. Déploiement progressif.</li>
+<li><strong>Propriétés de plateforme</strong> : performance de recherche IA pour des comptes YouTube, Instagram, TikTok et X vérifiés.</li>
+<li><strong>Groupes de propriétés</strong> : vue combinée site + réseaux + vidéo. Déploiement progressif.</li>
+</ul>
+<p>Contexte : le rapport IA lancé en juin 2026 ne montrait que des impressions.</p>
+
+<h3>3.2 Comment c'est compté (le point clé)</h3>
+<div class="flow">
+<div class="box"><div class="k">Juin 2026</div><strong>Rapport IA = impressions seules</strong><ul><li>On voit qu'on apparaît dans les réponses IA</li><li>On ne sait pas si cela génère des visites</li></ul></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="box"><div class="k">Décembre 2026</div><strong>Rapport IA = impressions + clics + CTR</strong><ul><li>Clics IA = sous-ensemble des clics « Web » déjà comptés</li><li>Part d'impressions par groupe de requêtes (5 tranches de 20 points)</li><li>Pas de requête individuelle, pas de position</li></ul></div>
+</div>
+<p>Trois règles de comptage changent la lecture des chiffres (selon iPullRank) :</p>
+<ol>
+<li><strong>Les clics IA ne s'ajoutent pas au total.</strong> Ils étaient déjà dans le rapport Performance. Le rapport IA est un filtre. Exemple cité par TechRepublic : 10 000 clics web dont 1 200 issus de l'IA, l'IA pèse 12 % et le total reste 10 000.</li>
+<li><strong>Une impression IA est comptée dès que le lien est présent</strong>, même si personne n'a fait défiler jusqu'à lui (sauf liens dans des carrousels ou sections dépliables). Le CTR IA paraît donc mécaniquement bas.</li>
+<li><strong>Chaque relance dans AI Mode est une nouvelle requête</strong> : une conversation peut produire plusieurs impressions.</li>
+</ol>
+<p>Conséquences : le CTR IA n'est pas comparable au CTR Discover (Discover ne compte l'impression qu'à l'affichage à l'écran), ni directement au CTR des liens bleus.</p>
+
+<h3>3.3 Données disponibles</h3>
+<p>Google affirme, selon la citation reprise par StudioHawk, que « 50% see a higher click-through rate from those features than from Search overall ». La population visée (sites ? requêtes ?) n'est pas précisée dans ce que nous avons pu lire : à ne pas utiliser comme benchmark.</p>
+<p>Les limites documentées : pas de séparation AI Overviews / AI Mode, pas d'accès API ni export BigQuery, part d'impressions affichée seulement au-delà de 100 impressions par groupe, application Gemini exclue, mentions de marque sans lien non comptées.</p>
+
+<h3>3.4 Benchmarks pertinents</h3>
+<ul>
+<li>France : −24,4 % de CTR net sur les requêtes avec Aperçus IA (Ahrefs, 26 nov., hors fenêtre). Détail en section 4.</li>
+<li>Monde : CTR moyen des pages en tête −58 % en présence d'AI Overviews (analyse Ahrefs de 300 000 mots-clés, déc. 2023 vs déc. 2025). <em>Chiffre cité par TechRepublic, étude non consultée : non vérifié à la source.</em></li>
+<li>Environ trois réponses IA sur quatre qui citent une marque ne renvoient pas vers son site (Centium AI, plus de 300 marques suivies). <em>Cité par TechRepublic, non vérifié à la source.</em></li>
+</ul>
+
+<h3>3.5 Ce qui change par rapport aux méthodes précédentes</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Question</th><th>Avant</th><th>Maintenant</th></tr></thead>
+<tbody>
+<tr><td>Mes réponses IA génèrent-elles des visites ?</td><td>Estimation via outils tiers ou paramètres d'URL</td><td>Clics IA mesurés par Google, agrégés</td></tr>
+<tr><td>Ma recherche classique baisse-t-elle ?</td><td>Impossible à isoler</td><td>Total web moins IA = base « classique » (approximation)</td></tr>
+<tr><td>Sur quels sujets suis-je visible en IA ?</td><td>Suivi de prompts dans des outils payants</td><td>Groupes de requêtes et part d'impressions (tranches)</td></tr>
+<tr><td>Mes réseaux sociaux comptent-ils ?</td><td>Hors Search Console</td><td>Propriétés YouTube, Instagram, TikTok, X</td></tr>
+</tbody></table></div>
+
+<h3>3.6 Cas documenté</h3>
+<p>Aucun cas d'entreprise documenté avec méthode publiée n'a été trouvé à ce stade : le rapport a moins d'une semaine. Un cas pédagogique fictif est proposé en section 5.</p>
+
+<h3>3.7 Avantages et limites</h3>
+<div class="three">
+<div class="box"><div class="k">Avantages</div><p>Gratuit, issu de la source elle-même, comparable dans le temps, couvre aussi les réseaux sociaux.</p></div>
+<div class="box"><div class="k">Limites</div><p>Agrégé, sans position, sans requêtes, sans API. Impressions gonflées par le comptage « présence ». Pas de contrefactuel : on ne voit pas les clics perdus.</p></div>
+<div class="box"><div class="k">Biais à surveiller</div><p>Confondre visibilité et contribution business. Le clic IA n'est pas une conversion : il faut le croiser avec GA4.</p></div>
+</div>
+
+<h3>3.8 Implications stratégiques</h3>
+<p>Le SEO se pilote désormais sur deux surfaces. La part d'impressions devient un indicateur de visibilité (niveau « canal »), les clics et le CTR IA des signaux de performance précoces, pas des objectifs. Le vrai indicateur reste la contribution aux conversions, ce que ce rapport ne mesure pas.</p>
+
+<h3>3.9 Applications concrètes</h3>
+<ul>
+<li>Créer chaque mois une base « recherche classique » (total moins IA) pour expliquer une baisse de trafic.</li>
+<li>Annoter les reportings : « CTR IA structurellement bas, impressions comptées sans défilement ».</li>
+<li>Exporter manuellement chaque mois, puisque l'API n'est pas encore disponible.</li>
+<li>Comparer la part d'impressions de Google avec un outil tiers sur les mêmes sujets, et analyser les écarts.</li>
+</ul>
+
+<h3>3.10 Sources et niveau de confiance</h3>
+<p><strong>Élevé</strong> pour l'existence des fonctionnalités (trois sources indépendantes concordantes datées des 2 et 3 décembre). <strong>Modéré</strong> pour le détail des règles de comptage (interprétation d'iPullRank de la documentation Google, non lue directement). <strong>Faible</strong> pour la citation « 50 % » sans population définie.</p>
+</section>
+
+<section id="s4">
+<h2>4. Chiffre du jour : −24,4 % de CTR en France</h2>
+<p><span class="tag t-f">■ Approfondissement — hors fenêtre d'actualité</span> <span class="note">Publié le 26 nov. 2026, mis à jour le 30 nov.</span></p>
+<div class="sim">
+<div class="box">
+<div class="big">−24,4 %</div>
+<p><strong>Métrique.</strong> Effet net sur le CTR organique des mots-clés déclenchant un Aperçu IA (AI Overview) en France.</p>
+<p><strong>Formule.</strong> CTR = clics ÷ impressions. Effet net = variation observée du CTR avec Aperçu IA, corrigée de la variation du groupe témoin sans Aperçu IA.</p>
+<p><strong>Valeurs.</strong> CTR moyen 2,53 % (juin) → 1,964 % (octobre), soit −22,4 % en relatif et −0,566 point. Groupe témoin : +2,6 %. Effet net : −24,4 %. Position 1 : 11,06 % → 8,69 % (−21,4 % observé, −26,2 % net).</p>
+</div>
+<div class="box">
+<p><strong>Périmètre.</strong> France, tous secteurs. 31 612 mots-clés dont 7 726 paires avec Aperçu IA. Juin à octobre 2026 (juin à septembre pour l'analyse par position, incohérence signalée par l'étude elle-même).</p>
+<p><strong>Source.</strong> <a href="https://ahrefs.com/fr/blog/etude-ctr-aio-france-3-mois/">Ahrefs, « Etude : −24,4 % de taux de clics après 3 mois d'Aperçus IA en France »</a>.</p>
+<p><strong>Limites.</strong> Ahrefs vend un outil SEO : conflit d'intérêts potentiel. Données de l'outil, CTR estimés. Le résultat « navigationnel » repose sur peu de paires. L'Aperçu IA a été déployé en France le 22 juillet 2026.</p>
+<p><strong>Interprétation.</strong> Ce n'est pas un objectif ni une prévision pour votre site. C'est un ordre de grandeur pour expliquer une baisse de CTR sur les requêtes informationnelles. −22,4 % (relatif) ne signifie pas −22,4 points.</p>
+</div>
+</div>
+<h3>Simulateur : impact d'un Aperçu IA sur vos clics</h3>
+<p class="note">Simulation pédagogique, pas une prévision. Hypothèse : impressions constantes, effet net uniforme.</p>
+<div class="sim">
+<div class="box">
+<label for="c">Clics organiques mensuels</label><input id="c" type="number" min="0" step="100" value="10000">
+<label for="p">Part des clics venant de requêtes avec Aperçu IA (%)</label><input id="p" type="number" min="0" max="100" step="5" value="40">
+<label for="e">Effet net sur le CTR (%)</label><input id="e" type="number" min="-100" max="100" step="0.1" value="-24.4">
+<label for="t">Taux de conversion des visites organiques (%)</label><input id="t" type="number" min="0" max="100" step="0.1" value="2">
+<label for="v">Valeur moyenne d'une conversion (€)</label><input id="v" type="number" min="0" step="1" value="50">
+<p><button id="rs" type="button">Revenir aux valeurs de l'étude</button></p>
+</div>
+<div class="res" aria-live="polite">
+<div class="k" style="color:#9FD3E2">Variation estimée des clics par mois</div>
+<div class="big" id="r1">−976</div>
+<p id="r2">soit −9,8 % du trafic organique</p>
+<p id="r3">−19,5 conversions et −976 € de valeur par mois</p>
+<p class="note" style="color:#C9D6E6">Calcul : clics × part × effet net. Avec 40 % et −24,4 %, on retrouve l'ordre de grandeur « environ −10 % de trafic » donné par Ahrefs.</p>
+</div>
+</div>
+</section>
+
+<section id="s5">
+<h2>5. Cas pratique</h2>
+<p><span class="tag t-x">△ Exemple pédagogique fictif</span> <span class="note">Aucun cas réel suffisamment documenté n'existe encore sur ce rapport. Les chiffres ci-dessous sont inventés pour l'exercice.</span></p>
+<div class="box">
+<p><strong>Entreprise et contexte.</strong> « Maison Lumen », pâtisserie artisanale avec boutique en ligne, blog de recettes et compte Instagram.</p>
+<p><strong>Problème de départ.</strong> Les clics organiques baissent de 13,7 % entre juillet et novembre. La direction conclut que « le SEO ne marche plus ».</p>
+<p><strong>Objectif.</strong> Distinguer ce qui relève de la recherche classique et ce qui relève des réponses IA avant toute décision.</p>
+<p><strong>Stratégie.</strong> Export mensuel du rapport Performance et du rapport IA, calcul de la base « classique », croisement avec les ventes GA4 par page de destination.</p>
+<p><strong>Canaux et outils.</strong> Search Console, Google Analytics 4, Google Sheets. Budget : 0 €. Durée : 2 heures par mois.</p>
+<p><strong>Résultats (fictifs).</strong> Clics classiques −20,5 %, clics IA multipliés par trois. Le CTR classique reste stable (3,36 % → 3,39 %) : ce sont les impressions classiques qui baissent (358 000 → 282 000), absorbées par les réponses IA.</p>
+<p><strong>Méthode de mesure.</strong> Soustraction total moins IA (approximation : une même requête peut produire les deux types d'impression).</p>
+<p><strong>Facteurs de réussite.</strong> Annotations des dates de déploiement, définitions écrites dans le reporting.</p>
+<p><strong>Limites.</strong> Corrélation temporelle, pas de preuve causale. Saisonnalité de la pâtisserie (fêtes) non neutralisée.</p>
+<p><strong>Enseignement transférable.</strong> Une baisse de clics avec CTR stable signale un déplacement de la demande, pas une perte de qualité des pages.</p>
+</div>
+</section>
+
+<section id="s6">
+<h2>6. Mise en pratique et plan d'action</h2>
+<div class="box">
+<p><strong>Exercice : construire la base « recherche classique vs IA ».</strong> Durée : 30 à 45 minutes.</p>
+<p><strong>Objectif.</strong> Séparer les tendances de la recherche classique et des réponses IA, puis rédiger un diagnostic de trois lignes.</p>
+<p><strong>Contexte.</strong> Un site personnel ou associatif suivi dans Search Console. À défaut, utilisez le jeu de données fictif ci-dessous.</p>
+<p><strong>Hypothèse de départ.</strong> « La baisse des clics vient d'un déplacement des impressions vers les réponses IA, pas d'une baisse de CTR. »</p>
+<p><strong>Outils.</strong> Google Search Console (gratuit), Google Sheets (gratuit).</p>
+<ol>
+<li>Exportez cinq mois de clics et d'impressions du rapport Performance (type « Web »).</li>
+<li>Exportez les mêmes mois dans le rapport IA.</li>
+<li>Calculez clics classiques = total − IA, impressions classiques = total − IA.</li>
+<li>Calculez CTR classique et CTR IA, puis les variations en % relatif et en points.</li>
+<li>Rédigez trois lignes : ce qui baisse, ce qui monte, ce qui reste à vérifier.</li>
+</ol>
+<p><strong>Livrable.</strong> Un onglet Sheets avec le tableau, un graphique en courbes et le diagnostic.</p>
+<p><strong>Critère de réussite.</strong> Le diagnostic distingue variation de volume et variation de CTR, et précise les règles de comptage.</p>
+<p><strong>Erreurs à éviter.</strong> Additionner clics IA et clics totaux. Comparer CTR IA et CTR Discover. Conclure à une causalité.</p>
+</div>
+<p class="note">Jeu de données fictif (identique au cas Maison Lumen) :</p>
+<div class="scroll"><table>
+<thead><tr><th>Mois 2026</th><th>Clics web totaux</th><th>Clics IA</th><th>Impressions totales</th><th>Impressions IA</th></tr></thead>
+<tbody>
+<tr><td>Juillet</td><td class="n">12 400</td><td class="n">380</td><td class="n">410 000</td><td class="n">52 000</td></tr>
+<tr><td>Août</td><td class="n">11 900</td><td class="n">610</td><td class="n">405 000</td><td class="n">78 000</td></tr>
+<tr><td>Septembre</td><td class="n">11 600</td><td class="n">840</td><td class="n">412 000</td><td class="n">101 000</td></tr>
+<tr><td>Octobre</td><td class="n">11 100</td><td class="n">1 020</td><td class="n">418 000</td><td class="n">124 000</td></tr>
+<tr><td>Novembre</td><td class="n">10 700</td><td class="n">1 150</td><td class="n">421 000</td><td class="n">139 000</td></tr>
+</tbody></table></div>
+<div class="three">
+<div class="box"><div class="k">Aujourd'hui</div><p>Faire l'exercice sur le jeu fictif ou sur un site réel.</p></div>
+<div class="box"><div class="k">Cette semaine</div><p>Croiser les pages qui gagnent des clics IA avec leurs conversions GA4.</p></div>
+<div class="box"><div class="k">À plus long terme</div><p>Intégrer la base classique au reporting mensuel si elle aide réellement à décider.</p></div>
+</div>
+</section>
+
+<section id="s7">
+<h2>7. Développement d'expertise</h2>
+<div class="box">
+<p><strong>Compétence.</strong> Segmenter la performance organique entre recherche classique et réponses IA.</p>
+<p><strong>Utilité.</strong> Expliquer correctement une variation de trafic, éviter les mauvaises décisions (couper un budget contenu, refondre des pages saines).</p>
+<p><strong>Difficulté.</strong> Intermédiaire. <strong>Maturité.</strong> Émergente : rapport lancé le 1er décembre 2026, sans API.</p>
+<p><strong>Situations.</strong> Reporting SEO mensuel, audit de baisse de trafic, arbitrage entre contenus informationnels et transactionnels.</p>
+<p><strong>Prérequis.</strong> CTR, impressions, différence entre variation relative et en points, bases de Google Sheets.</p>
+<p><strong>Ressource fiable.</strong> <a href="https://ipullrank.com/search-console-ai-clicks">iPullRank, « Google Finally Put AI Clicks in Search Console »</a> (consultée). Billet officiel Google Search Central du 1er déc. (identifié, contenu non lu).</p>
+<p><strong>Exercice de progression.</strong> Ajouter au tableau de la section 6 les conversions GA4 des pages organiques, puis calculer un taux de conversion par surface.</p>
+<p><strong>Critères de maîtrise.</strong> Savoir expliquer en une phrase pourquoi le CTR IA est bas, calculer une base classique sans erreur, et refuser une conclusion causale non démontrée.</p>
+</div>
+</section>
+
+<section id="s8">
+<h2>8. Quiz de révision</h2>
+<p class="note">Répondez avant d'ouvrir le corrigé. Les boutons donnent un retour immédiat. Aucune notion antérieure à réviser : c'est la première édition.</p>
+<div id="quiz"></div>
+</section>
+
+<section id="corrige">
+<h2>Corrigé du quiz</h2>
+<details><summary>Afficher le corrigé détaillé</summary>
+<ol>
+<li><strong>Non.</strong> Les clics IA sont déjà inclus dans les clics web du rapport Performance. Les ajouter compterait deux fois les mêmes visites (exemple : 10 000 clics dont 1 200 IA, le total reste 10 000).</li>
+<li><strong>Environ −5,3 %.</strong> Octobre : 11 100 − 1 020 = 10 080. Novembre : 10 700 − 1 150 = 9 550. (9 550 − 10 080) ÷ 10 080 = −5,26 %. Les clics IA progressent de 12,7 % et le total baisse de 3,6 %.</li>
+<li><strong>−0,566 point et −22,4 %.</strong> 1,964 − 2,53 = −0,566 point. −0,566 ÷ 2,53 = −22,4 % en relatif. Confondre les deux conduit à des conclusions très différentes.</li>
+<li><strong>Non.</strong> Le revenu est attribué à une fenêtre après envoi (5 jours pour l'email ouvert ou cliqué). Les marques et campagnes qui utilisent l'agent ne sont pas tirées au sort, et Klaviyo ne décrit pas de contrôle. Il faudrait un test A/B ou un groupe témoin.</li>
+<li><strong>B.</strong> La part d'impressions mesure la visibilité (niveau canal). Les clics et le CTR IA sont des signaux précoces. La contribution business se mesure par les conversions, à croiser dans GA4.</li>
+</ol>
+</details>
+</section>
+
+<section id="s9">
+<h2>9. À surveiller</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Sujet</th><th>Pourquoi c'est important</th><th>Ce qui reste incertain</th><th>Prochain élément décisif</th></tr></thead>
+<tbody>
+<tr><td>Accès API et BigQuery aux données IA</td><td>Sans API, pas de reporting automatisé</td><td>Aucune date annoncée</td><td>Mise à jour de la doc Search Analytics API</td></tr>
+<tr><td>Groupes de requêtes et part d'impressions</td><td>Premier indicateur gratuit de visibilité GEO</td><td>Rythme du déploiement, seuils</td><td>Apparition de la carte dans Insights</td></tr>
+<tr><td>Annonces AI Mode avec cartes de citation <span class="tag t-s">◇ Signal</span></td><td>Nouveau format payant dans la recherche IA</td><td>Une seule observation, marchés inconnus</td><td>Confirmation Google ou observations multiples</td></tr>
+<tr><td>Part d'AI Mode dans les recherches <span class="tag t-s">◇ Signal</span></td><td>6,8 % en octobre selon Nectiv / Similarweb</td><td>Méthodologie non publiée</td><td>Données d'une source indépendante</td></tr>
+<tr><td>Retrait des annonces Shopping en Italie le 16 déc.</td><td>Mesure judiciaire provisoire, précédent européen</td><td>Motif détaillé, durée</td><td>Effet constaté le 16 décembre</td></tr>
+<tr><td>Zeta Global et Tealium</td><td>Concentration de la collecte de données et du consentement</td><td>Neutralité vis-à-vis des concurrents de Zeta</td><td>Finalisation prévue au T4 2026</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="couv">
+<h2>Couverture effective des huit axes</h2>
+<p class="note">Une recherche infructueuse ne prouve pas l'absence d'actualité.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Axe</th><th>Couverture</th><th>Retenu</th><th>Limites</th></tr></thead>
+<tbody>
+<tr><td>1. Growth et acquisition</td><td>Recherchée</td><td>Trafic IA et conversion (Adobe)</td><td>Pas d'étude Growth dédiée trouvée dans la fenêtre</td></tr>
+<tr><td>2. Paid Media</td><td>Bonne</td><td>Google Ads exact/expression, Meta 28 jours</td><td>Pages d'aide Google et Meta non consultées directement</td></tr>
+<tr><td>3. SEO et GEO</td><td>Bonne</td><td>Search Console IA, Ahrefs France (fond)</td><td>Billet Google et deux articles Search Engine Land inaccessibles</td></tr>
+<tr><td>4. IA marketing</td><td>Bonne</td><td>Clarity MCP</td><td>Prix non publié</td></tr>
+<tr><td>5. Data et analytics</td><td>Moyenne</td><td>Copilot Microsoft Ads, Zeta / Tealium</td><td>Rien de neuf vérifié sur GA4 dans la fenêtre</td></tr>
+<tr><td>6. CRM et automation</td><td>Moyenne</td><td>Klaviyo Composer</td><td>Uniquement des données d'éditeurs</td></tr>
+<tr><td>7. Content et social</td><td>Moyenne</td><td>Instagram label IA</td><td>LinkedIn et TikTok : rien de significatif vérifié</td></tr>
+<tr><td>8. Marché et réglementation</td><td>Bonne</td><td>Adobe Cyber Week, CNIL Fnac (fond)</td><td>Données de marché surtout américaines</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="sources">
+<h2>Sources consultées le 5 décembre 2026</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Source</th><th>Publication</th><th>Utilisation</th></tr></thead>
+<tbody>
+<tr><td><a href="https://ipullrank.com/search-console-ai-clicks">iPullRank : Search Console AI clicks</a></td><td>2 déc. 2026</td><td>Règles de comptage, recommandations</td></tr>
+<tr><td><a href="https://www.techrepublic.com/article/news-google-ai-overviews-ai-mode-click-data/">TechRepublic : Google Reveals AI Overviews and AI Mode Clicks</a></td><td>3 déc. 2026</td><td>Annonce du 1er déc., benchmarks cités</td></tr>
+<tr><td><a href="https://studiohawk.com.au/blog/google-search-console-ai-click-data">StudioHawk : AI Overview and AI Mode clicks</a></td><td>déc. 2026</td><td>Statut de déploiement, citation Google</td></tr>
+<tr><td><a href="https://ahrefs.com/fr/blog/etude-ctr-aio-france-3-mois/">Ahrefs FR : −24,4 % de CTR en France</a></td><td>26 nov. 2026</td><td>Chiffre du jour (hors fenêtre)</td></tr>
+<tr><td><a href="https://news.adobe.com/news/2026/12/us-cyber-monday-hits-record">Adobe : U.S. Cyber Monday Hits Record</a></td><td>1er déc. 2026</td><td>Marché, trafic IA</td></tr>
+<tr><td><a href="https://ppcnewsfeed.com/ppc-news/2026-12/google-ads-expands-exact-phrase-match-eligibility-ai/">PPC News Feed : exact et expression en IA</a></td><td>5 déc. 2026</td><td>Paid Media</td></tr>
+<tr><td><a href="https://ppcnewsfeed.com/ppc-news/2026-12/microsoft-copilot-diagnoses-conversion-tracking-issues/">PPC News Feed : Copilot et tracking</a></td><td>5 déc. 2026</td><td>Data</td></tr>
+<tr><td><a href="https://ppcnewsfeed.com/ppc-news/2026-12/google-tests-ai-mode-ads-with-citation-cards/">PPC News Feed : annonces AI Mode</a></td><td>5 déc. 2026</td><td>Signal faible</td></tr>
+<tr><td><a href="https://ppcnewsfeed.com/ppc-news/2026-12/">PPC News Feed : index décembre</a></td><td>déc. 2026</td><td>Repérage (dont Shopping Italie)</td></tr>
+<tr><td><a href="https://www.seroundtable.com/recap-12-03-2026-42674.html">Search Engine Roundtable : récap du 3 déc.</a></td><td>3 déc. 2026</td><td>Repérage</td></tr>
+<tr><td><a href="https://clarity.microsoft.com/blog/ai-visibility-clarity-mcp-server/">Microsoft Clarity : AI Visibility MCP</a></td><td>2 déc. 2026</td><td>IA marketing</td></tr>
+<tr><td><a href="https://www.blogdumoderateur.com/instagram-durcit-regles-utilisation-ia/">BDM : Instagram durcit ses règles IA</a></td><td>3 déc. 2026</td><td>Social media</td></tr>
+<tr><td><a href="https://www.pocketgamer.biz/meta-extends-in-app-purchase-value-optimisation-window-to-28-days/">PocketGamer.biz : Meta 28 jours</a></td><td>2 déc. 2026</td><td>Paid Media</td></tr>
+<tr><td><a href="https://www.financialcontent.com/article/bizwire-2026-12-1-consumer-brands-put-ai-agents-to-work-over-black-friday-cyber-monday-and-the-revenue-began-to-show-klaviyo-data-finds">Klaviyo via Business Wire</a></td><td>1er déc. 2026</td><td>CRM, IA</td></tr>
+<tr><td><a href="https://agilebrandguide.com/zeta-global-to-acquire-tealium-for-525-million-moving-upstream-into-customer-data-collection-and-consent/">Agile Brand Guide : Zeta et Tealium</a></td><td>3 déc. 2026</td><td>Marché, data</td></tr>
+<tr><td><a href="https://agilebrandguide.com/yesterdays-marketing-technology-ai-news-december-2-2026/">Agile Brand Guide : actualités du 1er déc.</a></td><td>2 déc. 2026</td><td>Repérage</td></tr>
+<tr><td><a href="https://nectivdigital.com/blog/new-data-ai-mode-usage-up-478-ai-overviews-are-the-main-entry-point">Nectiv : AI Mode +478 %</a></td><td>non datée</td><td>Signal faible</td></tr>
+<tr><td><a href="https://delsolavocats.com/fr/actualite/sanction-cnil-fnac-cookies-ciblage-commercial/">Delsol Avocats : sanction CNIL Fnac</a></td><td>10 nov. 2026</td><td>Réglementation (fond)</td></tr>
+</tbody></table></div>
+<p class="note">Identifiées mais non lues : billet Google Search Central du 1er déc. (accès bloqué), deux articles Search Engine Land (erreur du site). Consultées sans élément retenu : page de suivi LinkedIn de SocialBee.</p>
+</section>
+</main>
+<footer><div class="in">
+<p><strong>GROWTH INTELLIGENCE · PUBLIC EDITION</strong> · Édition n°1 du 5 décembre 2026</p>
+<p>Apprendre. Comprendre. Expérimenter. Anticiper.</p>
+<p>Conçu par Sika Hermina Codjia.</p>
+</div></footer>
+<script>
+{
+const Q=[
+{q:"1. Vos clics IA représentent 1 200 clics sur 10 000 clics web. Pour mesurer votre trafic organique total, faut-il additionner les deux (11 200) ?",o:["Oui, ce sont deux sources distinctes","Non, les clics IA sont déjà inclus dans les 10 000","Oui, mais seulement pour AI Mode"],a:1,e:"Les clics IA sont un sous-ensemble des clics web."},
+{q:"2. Calcul (jeu fictif). Octobre : 11 100 clics totaux dont 1 020 IA. Novembre : 10 700 dont 1 150 IA. Quelle est la variation des clics de recherche classique ?",o:["−3,6 %","−5,3 %","+12,7 %"],a:1,e:"10 080 → 9 550, soit −5,3 %. −3,6 % est la variation du total, +12,7 % celle des clics IA."},
+{q:"3. Le CTR passe de 2,53 % à 1,964 %. Quelle formulation est exacte ?",o:["Baisse de 22,4 points","Baisse de 0,566 point, soit −22,4 % en relatif","Baisse de 0,566 %"],a:1,e:"Écart absolu en points, écart relatif en %."},
+{q:"4. Un éditeur indique que les campagnes créées par son agent IA rapportent 17 % de revenu par destinataire de plus que les campagnes manuelles. Peut-on conclure que l'agent cause ce gain ?",o:["Oui, l'écart est important","Non, revenu attribué sans groupe témoin ni tirage au sort","Oui, si l'échantillon dépasse 100 000 marques"],a:1,e:"Attribution n'est pas causalité. Il faut un test contrôlé."},
+{q:"5. Une marque veut fixer « CTR IA » comme KPI principal du SEO. Que recommandez-vous ?",o:["A. Accepter : c'est la donnée la plus récente","B. Suivre la part d'impressions comme visibilité, les clics IA comme signal, et juger sur les conversions GA4","C. Ignorer le rapport IA tant que l'API n'existe pas"],a:1,e:"Chaque indicateur à son niveau, la contribution business reste la référence."}
+];
+const el=document.getElementById('quiz');
+el.innerHTML=Q.map((x,i)=>'<div class="q"><strong>'+x.q+'</strong><div class="opts">'+x.o.map((o,j)=>'<button type="button" data-q="'+i+'" data-o="'+j+'">'+o+'</button>').join('')+'</div><div class="fb" id="fb'+i+'"></div></div>').join('');
+el.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const i=+b.dataset.q,j=+b.dataset.o,x=Q[i];
+b.parentElement.querySelectorAll('button').forEach(z=>z.classList.remove('ok','ko'));
+b.classList.add(j===x.a?'ok':'ko');
+document.getElementById('fb'+i).textContent=(j===x.a?'✓ Bonne réponse. ':'✗ Pas tout à fait. ')+x.e;});
+const f=(n,d)=>n.toLocaleString('fr-FR',{maximumFractionDigits:d,minimumFractionDigits:0});
+const ids=['c','p','e','t','v'];const def={c:10000,p:40,e:-24.4,t:2,v:50};
+const calc=()=>{const g=k=>parseFloat(document.getElementById(k).value)||0;
+const c=g('c'),p=g('p')/100,e=g('e')/100,t=g('t')/100,v=g('v');
+const d=c*p*e,conv=d*t,val=conv*v;
+document.getElementById('r1').textContent=(d>0?'+':d<0?'−':'')+f(Math.abs(Math.round(d)),0);
+document.getElementById('r2').textContent='soit '+(d<0?'−':'+')+f(Math.abs(c?d/c*100:0),1)+' % du trafic organique';
+document.getElementById('r3').textContent=(conv<0?'−':'+')+f(Math.abs(conv),1)+' conversions et '+(val<0?'−':'+')+f(Math.abs(Math.round(val)),0)+' € de valeur par mois';};
+ids.forEach(k=>document.getElementById(k).addEventListener('input',calc));
+document.getElementById('rs').addEventListener('click',()=>{ids.forEach(k=>document.getElementById(k).value=def[k]);calc();});
+calc();
+}
+</script>
+</body>
+</html>
